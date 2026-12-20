@@ -1,5 +1,5 @@
-const dns = require("dns");
-dns.setServers(["8.8.8.8", "8.8.4.4"]);// Importing necessary modules and packages
+// const dns = require("dns");
+// dns.setServers(["8.8.8.8", "8.8.4.4"]);// Importing necessary modules and packages
 const express = require("express");
 const app = express();
 const userRoutes = require("./routes/user");
