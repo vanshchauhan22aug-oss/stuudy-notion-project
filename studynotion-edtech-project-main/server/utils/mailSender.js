@@ -1,3 +1,4 @@
+const fetch = require("node-fetch");
 const mailSender = async (email, title, body) => {
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
