@@ -170,7 +170,7 @@ export default function CourseInformationForm() {
           placeholder="Enter Course Title"
           {...register("courseTitle", { required: true })}
           className="form-style w-full"
-        />
+        /> 
         {errors.courseTitle && (
           <span className="ml-2 text-xs tracking-wide text-pink-200">
             Course title is required

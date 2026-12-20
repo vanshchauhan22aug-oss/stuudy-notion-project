@@ -18,7 +18,7 @@ const CodeBlocks = ({
 
 
       {/* Section 1  */}
-      <div className="w-[100%] lg:w-[50%] flex flex-col gap-8">
+      <div className="w-[100%] lg:w-[50%] flex flex-col gap-8">  
         {heading}
 
         {/* Sub Heading */}
@@ -55,7 +55,7 @@ const CodeBlocks = ({
           <p>8</p>
           <p>9</p>
           <p>10</p>
-          <p>11</p>
+          <p>11</p> 
         </div>
 
         {/* Codes */}
