@@ -1,28 +1,25 @@
-const nodemailer = require("nodemailer")
-
 const mailSender = async (email, title, body) => {
   try {
-    let transporter = nodemailer.createTransport({
-      host: process.env.MAIL_HOST,
-      auth: {
-        user: process.env.MAIL_USER,
-        pass: process.env.MAIL_PASS,
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": process.env.BREVO_API_KEY,
+        "Content-Type": "application/json",
       },
-      secure: false,
-    })
-
-    let info = await transporter.sendMail({
-      from: `"Studynotion | CodeHelp" <${process.env.MAIL_USER}>`, // sender address
-      to: `${email}`, // list of receivers
-      subject: `${title}`, // Subject line
-      html: `${body}`, // html body
-    })
-    console.log(info.response)
-    return info
+      body: JSON.stringify({
+        sender: { name: "Studynotion", email: process.env.MAIL_USER },
+        to: [{ email }],
+        subject: title,
+        htmlContent: body,
+      }),
+    });
+    const data = await res.json();
+    console.log(data);
+    return data;
   } catch (error) {
-    console.log(error.message)
-    return error.message
+    console.log(error.message);
+    return error.message;
   }
-}
+};
 
-module.exports = mailSender
+module.exports = mailSender;
