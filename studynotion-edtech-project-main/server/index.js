@@ -2,6 +2,7 @@ if (!process.env.RENDER) {
   const dns = require("dns");
   dns.setServers(["8.8.8.8", "8.8.4.4"]);
 }
+const startCronJobs = require("./utils/cronjobs");
 const express = require("express");
 const app = express();
 const userRoutes = require("./routes/user");
@@ -63,5 +64,6 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
 	console.log(`App is listening at ${PORT}`);
 });
+startCronJobs();
 
 // End of code.
