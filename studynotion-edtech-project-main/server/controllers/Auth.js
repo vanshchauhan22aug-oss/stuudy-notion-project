@@ -37,6 +37,16 @@ exports.signup = async (req, res) => {
         message: "All Fields are required",
       })
     }
+    
+if (
+  accountType === "Instructor" &&
+  email.toLowerCase() !== process.env.INSTRUCTOR_EMAIL.toLowerCase()
+) {
+  return res.status(403).json({
+    success: false,
+    message: "Instructor signup is disabled",
+  })
+}
     // Check if password and confirm password match
     if (password !== confirmPassword) {
       return res.status(400).json({
@@ -76,8 +86,7 @@ exports.signup = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10)
 
     // Create the user
-    let approved = ""
-    approved === "Instructor" ? (approved = false) : (approved = true)
+   const approved = accountType === "Instructor" ? false : true
 
     // Create the Additional Profile For User
     const profileDetails = await Profile.create({
