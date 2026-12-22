@@ -5,6 +5,7 @@ if (!process.env.RENDER) {
 const startCronJobs = require("./utils/cronjobs");
 const express = require("express");
 const app = express();
+app.set("trust proxy", 1);
 const userRoutes = require("./routes/user");
 const profileRoutes = require("./routes/profile");
 const courseRoutes = require("./routes/Course");
