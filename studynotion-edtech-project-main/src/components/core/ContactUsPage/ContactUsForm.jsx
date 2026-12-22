@@ -137,7 +137,7 @@ const ContactUsForm = () => {
                   value: true,
                   message: "Please enter your Phone Number.",
                 },
-                maxLength: { value: 12, message: "Invalid Phone Number" },
+                maxLength: { value: 10, message: "Invalid Phone Number" },
                 minLength: { value: 10, message: "Invalid Phone Number" },
               })}
             />
